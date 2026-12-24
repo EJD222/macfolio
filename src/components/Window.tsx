@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import { useTitleBarDrag } from "@/components/Draggable";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
@@ -50,9 +51,14 @@ type WindowProps = {
 };
 
 export default function Window({ title, className, bodyClassName, onClose, action, children }: WindowProps) {
+  const startDrag = useTitleBarDrag();
+
   return (
     <WindowShell className={className}>
-      <div className="relative flex h-[45px] shrink-0 items-center justify-between gap-3 border-b px-4.5">
+      <div
+        onPointerDown={startDrag}
+        className="relative flex h-[45px] shrink-0 items-center justify-between gap-3 border-b px-4.5 select-none lg:touch-none"
+      >
         <TrafficLights onClose={onClose} />
         <h2 className="pointer-events-none absolute inset-x-24 truncate text-center text-[13px] font-semibold">
           {title}

@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Draggable } from "@/components/Draggable";
 import { WindowContext } from "@/components/Window";
 import { cn } from "@/lib/utils";
 import { useDesktop } from "@/store/desktop";
@@ -53,21 +54,26 @@ export default function AppWindow({ label, size = "large", children }: Props) {
         initial={{ opacity: 0 }}
         animate={{ opacity: closing ? 0 : 1 }}
       />
-      <motion.div
-        ref={dialog}
-        role="dialog"
-        aria-label={label}
-        tabIndex={-1}
-        className={cn("relative size-full outline-none", maximized ? "lg:max-h-none lg:max-w-none" : sizes[size])}
-        initial={{ opacity: 0, scale: 0.92, y: 24 }}
-        animate={closing ? { opacity: 0, scale: 0.92, y: 24 } : { opacity: 1, scale: 1, y: 0 }}
-        transition={{ type: "spring", duration: 0.35, bounce: 0.15 }}
-        onAnimationComplete={() => {
-          if (closing) router.push("/");
-        }}
+      <Draggable
+        locked={maximized}
+        className={cn("relative size-full", maximized ? "lg:max-h-none lg:max-w-none" : sizes[size])}
       >
-        <WindowContext value={controls}>{children}</WindowContext>
-      </motion.div>
+        <motion.div
+          ref={dialog}
+          role="dialog"
+          aria-label={label}
+          tabIndex={-1}
+          className="size-full outline-none"
+          initial={{ opacity: 0, scale: 0.92, y: 24 }}
+          animate={closing ? { opacity: 0, scale: 0.92, y: 24 } : { opacity: 1, scale: 1, y: 0 }}
+          transition={{ type: "spring", duration: 0.35, bounce: 0.15 }}
+          onAnimationComplete={() => {
+            if (closing) router.push("/");
+          }}
+        >
+          <WindowContext value={controls}>{children}</WindowContext>
+        </motion.div>
+      </Draggable>
     </div>
   );
 }

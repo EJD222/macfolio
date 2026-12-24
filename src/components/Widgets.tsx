@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const nowList = ["Software engineering", "Learning AI automation", "Freelance projects & design"];
 
 function Widget({ className, ...props }: React.ComponentProps<typeof Card>) {
-  return <Card className={cn("gap-0 rounded-[14px] bg-white py-0 text-ink ring-0", className)} {...props} />;
+  return <Card className={cn("gap-0 rounded-[14px] bg-white py-0 text-ink ring-0 transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none", className)} {...props} />;
 }
 
 export default function Widgets() {
@@ -104,7 +104,7 @@ function MusicWidget() {
           type="button"
           onClick={() => setPlaying((value) => !value)}
           aria-label={playing ? "Pause" : "Play"}
-          className="flex size-6 cursor-pointer items-center justify-center rounded-full bg-white text-[#1f2030]"
+          className="flex size-6 cursor-pointer items-center justify-center rounded-full bg-white text-[#1f2030] transition-transform hover:scale-115"
         >
           {playing ? <Pause className="size-3 fill-current" /> : <Play className="size-3 fill-current" />}
         </button>

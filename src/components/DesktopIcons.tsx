@@ -25,9 +25,9 @@ export default function DesktopIcons() {
           key={item.label}
           href={item.href}
           onClick={item.onClick}
-          className="flex w-24 flex-col items-center gap-1.5 rounded-lg p-1 text-xs font-semibold text-white hover:bg-white/10"
+          className="group flex w-24 flex-col items-center gap-1.5 rounded-lg p-1 text-xs font-semibold text-white transition-colors hover:bg-white/20"
         >
-          <span className="flex h-15 items-end justify-center">{item.icon}</span>
+          <span className="flex h-15 items-end justify-center transition-transform duration-200 group-hover:scale-110 motion-reduce:transform-none">{item.icon}</span>
           {item.label}
         </Link>
       ))}

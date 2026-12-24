@@ -4,6 +4,7 @@ import { Tabs } from "@base-ui/react/tabs";
 import { ArrowLeft, ArrowRight, EllipsisVertical, RotateCw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Fragment, useState } from "react";
+import { useTitleBarDrag } from "@/components/Draggable";
 import { TrafficLights, WindowShell } from "@/components/Window";
 
 type Props = {
@@ -15,13 +16,17 @@ type Props = {
 
 export function BrowserWindow({ path, backHref, tabs }: Props) {
   const router = useRouter();
+  const startDrag = useTitleBarDrag();
   // Changing the key remounts the page, which is what "reload" looks like.
   const [reloads, setReloads] = useState(0);
 
   return (
     <WindowShell>
       <Tabs.Root defaultValue={tabs[0].label} className="flex min-h-0 flex-1 flex-col">
-        <div className="flex h-11 shrink-0 items-end gap-2 bg-[#e3e3e8] pr-2 pl-4.5">
+        <div
+          onPointerDown={startDrag}
+          className="flex h-11 shrink-0 items-end gap-2 bg-[#e3e3e8] pr-2 pl-4.5 select-none lg:touch-none"
+        >
           <div className="mr-4 self-center">
             <TrafficLights />
           </div>

@@ -16,7 +16,7 @@ export function FileGrid({ items }: { items: Item[] }) {
           {items.map((item) => {
             const content = (
               <>
-                <span className="flex aspect-269/200 items-center justify-center rounded-[10px] bg-tile text-xs text-neutral-500 group-hover:brightness-95">
+                <span className="flex aspect-269/200 items-center justify-center rounded-[10px] bg-tile text-xs text-neutral-500 transition duration-200 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:brightness-95 motion-reduce:transform-none">
                   {item.preview}
                 </span>
                 <span className="mt-3.5 block text-base font-semibold">{item.name}</span>

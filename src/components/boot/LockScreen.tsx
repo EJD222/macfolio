@@ -48,7 +48,7 @@ export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
 
       <ul className="mt-9 grid w-full max-w-153 gap-3 sm:grid-cols-3">
         {roles.map((role) => (
-          <li key={role.mark} className={`flex flex-col justify-between gap-5 rounded-2xl p-5 sm:h-32 ${glass}`}>
+          <li key={role.mark} className={`flex flex-col justify-between gap-5 rounded-2xl p-5 sm:h-32 transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none hover:bg-white/25 ${glass}`}>
             <span className="text-lg font-bold">{role.mark}</span>
             <span className="text-lg leading-[22px] font-semibold">
               {role.title[0]}
@@ -72,7 +72,7 @@ export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
           return (
             <li key={social.label}>
               {social.href ? (
-                <a href={social.href} target="_blank" rel="noreferrer" className={`${style} hover:bg-white/25`}>
+                <a href={social.href} target="_blank" rel="noreferrer" className={`${style} transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none hover:bg-white/25`}>
                   {content}
                 </a>
               ) : (
