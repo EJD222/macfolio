@@ -41,3 +41,7 @@ Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` (and `CONTACT_FROM`
 once a domain is verified in Resend). Without a key nothing is sent and the form
 tells the visitor to use "Open in mail app". The form has no rate limit; add one
 before relying on it in public.
+
+## Deploying
+
+See [DEPLOYMENT.md](DEPLOYMENT.md).
