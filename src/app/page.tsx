@@ -1,11 +1,4 @@
-import MenuBar from "@/components/MenuBar";
-import WelcomeWindow from "@/components/WelcomeWindow";
-
+// "/" is the desktop itself, which lives in the root layout.
 export default function Home() {
-	return (
-		<main className="flex flex-col min-h-dvh items-center justify-center bg-linear-to-b from-[#4a6baf] to-[#b4c7ec] p-4">
-			<MenuBar />
-			<WelcomeWindow />
-		</main>
-	);
+  return null;
 }
