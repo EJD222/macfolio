@@ -3,9 +3,11 @@ import WelcomeWindow from "@/components/WelcomeWindow";
 
 export default function Home() {
 	return (
-		<main className="flex flex-col min-h-dvh items-center justify-center bg-linear-to-b from-[#4a6baf] to-[#b4c7ec] p-4">
+		<main className="flex flex-col min-h-dvh bg-linear-to-b from-[#4a6baf] to-[#b4c7ec]">
 			<MenuBar />
-			<WelcomeWindow />
+			<div className="flex flex-1 items-center justify-center p-4">
+				<WelcomeWindow />
+			</div>
 		</main>
 	);
 }
