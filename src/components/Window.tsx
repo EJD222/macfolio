@@ -11,7 +11,7 @@ type WindowProps = {
 export default function Window({ title, className, onClose, children  }: WindowProps) {
 	return (
 		<Card className={cn("w-full gap-0  overflow-hidden rounded-2xl bg-white py-0 shadow-2xl", className)}>
-			<div className="flex h-11 items-center gap-2 border-b px-4">
+			<div className="relative flex h-11 items-center gap-2 border-b px-4">
 				<div className="flex gap-2">
 					<button onClick={onClose} className="size-3 rounded-full bg-[#ff5f57]"></button>
 					<span className="size-3 rounded-full bg-[#febc2e]"></span>

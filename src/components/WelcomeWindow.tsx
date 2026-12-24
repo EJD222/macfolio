@@ -2,28 +2,24 @@
 
 import Window from "@/components/Window";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useWindows } from "@/store/windows";
 
 export default function WelcomeWindow() {
-    const [open, SetOpen] = useState(true);
+    const { openedWindow, closeWindow } = useWindows();
 
-    if(!open) {
-        return <Button onClick={() => SetOpen(true)} className="h-9 cursor-pointer rounded-full bg-navy px-9 hover:bg-navy/80">
-           Open welcome.txt
-        </Button>
-    }
+    if (openedWindow !== "welcome") return null;
 
     return (
-        <Window title="welcome.txt" onClose={() => SetOpen(false)} className="max-w-215">
+        <Window title="welcome.txt" onClose={closeWindow} className="max-w-215">
             <p className="text-[28px] text-neutral-500 font-display">
                 Hi, I&apos;m {" "}
                 <mark className="bg-[#b3d4fc] px-1 font-semibold">EL-J Diaz</mark>
-                . I&apos;m a    
+                . I&apos;m a
             </p>
             <h1 className="mt-4 text-[clamp(3.5rem,9vw,8rem)] font-display font-bold leading-none text-ink">
                 Full-Stack
                 <br />
-                Engineer
+                Engineer.
             </h1>
             <p className="mt-6 font-display text-3xl font-bold text-navy">
                 + AI &amp; automation, with a designer&apos;s eye.
@@ -40,5 +36,5 @@ export default function WelcomeWindow() {
                 </Button>
             </div>
         </Window>
-    )
+    );
 }

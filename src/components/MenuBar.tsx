@@ -11,7 +11,7 @@ export default function MenuBar() {
             <span className="text-sm font-bold">ejd</span>
             <nav className="flex gap-2">
                 {navLinks.map((link) => (
-                    <Button key={link} variant="ghost" size="sm">
+                    <Button key={link} variant="ghost" size="sm" className="hover:bg-white/70 rounded-b-smgit add src public">
                         {link}
                     </Button>
                 ))}
