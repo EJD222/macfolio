@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# macfolio
 
-## Getting Started
-
-First, run the development server:
+EL-J Diaz's portfolio, laid out as a macOS-style desktop. Next.js App Router,
+TypeScript, Tailwind v4, shadcn/ui (Base UI), Motion and Zustand. No database.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Screens
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| URL | Screen |
+| --- | --- |
+| `/` | Intro folders and lock screen on a first visit, then the desktop |
+| `/work`, `/work/ai` | Work, in a Finder window |
+| `/work/<slug>` | Project case study |
+| `/designs`, `/designs/<category>` | Design archive |
+| `/design/<slug>` | Photo viewer, single image or UI/UX case study |
+| `/about`, `/about/experience`, `/about/skills` | Notes |
+| `/resume` | Résumé in Preview |
+| `/contact`, `/messages` | Mail and Messages |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The `ejd` menu locks the screen or replays the intro.
 
-## Learn More
+## Filling in placeholders
 
-To learn more about Next.js, take a look at the following resources:
+Text in `[square brackets]` is a placeholder.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/lib/site.ts`: LinkedIn, GitHub and Behance links; résumé path (add `public/resume.pdf`).
+- `src/data/projects.ts` and `src/data/designs.ts`: projects, designs and their links.
+- `src/app/about/experience/page.tsx`: experience entries.
+- `src/app/work/[slug]/page.tsx` and `src/app/design/[slug]/page.tsx`: role, platform, team, contributions.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Screenshots, the demo video, design images, the photo widget, the music player,
+the weather and the contribution graph are drawn placeholders.
 
-## Deploy on Vercel
+## Contact form
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` (and `CONTACT_FROM`
+once a domain is verified in Resend). Without a key nothing is sent and the form
+tells the visitor to use "Open in mail app". The form has no rate limit; add one
+before relying on it in public.
